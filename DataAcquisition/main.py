@@ -14,12 +14,15 @@ if __package__:
     from .acquisition import DataAcquisition
     from .config import DataAcquisitionConfig
 else:
+    # Permite rodar tanto com `python -m DataAcquisition.main` quanto pelo
+    # caminho direto do arquivo: `python DataAcquisition/main.py`.
     sys.path.append(str(Path(__file__).resolve().parents[1]))
     from DataAcquisition.acquisition import DataAcquisition
     from DataAcquisition.config import DataAcquisitionConfig
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Define a interface de linha de comando da etapa de aquisicao."""
     parser = argparse.ArgumentParser(
         description="Acquire YouTube audio and captions for the video translation pipeline."
     )
@@ -82,6 +85,9 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main() -> int:
     args = build_parser().parse_args()
+
+    # A main traduz argumentos de CLI para configuracao. A regra de negocio
+    # fica na classe DataAcquisition.
     config = DataAcquisitionConfig(
         url=args.url,
         base_dir=args.base_dir,
@@ -98,6 +104,7 @@ def main() -> int:
     acquisition = DataAcquisition(config)
 
     try:
+        # Os flags skip permitem testar audio e legenda separadamente.
         outputs = acquisition.run(
             download_audio=not args.skip_audio,
             fetch_captions=not args.skip_captions,
