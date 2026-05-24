@@ -1,0 +1,9 @@
+# ── Configuração ──────────────────────────────────────────────────────────────
+python-dotenv          # Carrega variáveis de ambiente (.env) — API keys e configs
+
+# ── Aquisição de dados do YouTube ─────────────────────────────────────────────
+youtube-transcript-api # Busca legendas/transcrições de vídeos sem OAuth
+yt-dlp                 # Busca metadados do vídeo (título, duração, etc.) sem API key
+
+# ── Utilitários ───────────────────────────────────────────────────────────────
+tqdm                   # Barra de progresso para processamento de segmentos
