@@ -7,3 +7,11 @@ yt-dlp                 # Busca metadados do vídeo (título, duração, etc.) se
 
 # ── Utilitários ───────────────────────────────────────────────────────────────
 tqdm                   # Barra de progresso para processamento de segmentos
+numpy                  # Manipulação de arrays e cálculos numéricos
+
+# ── Tradução ───────────────────────────────────────────────────────────────
+deep-translator # Cliente Ollama para tradução local (sem API key)
+
+# ── Síntese de voz (TTS) ─────────────────────────────────────────────────────
+omnivoice       # Cliente OmniVoice para TTS local (sem API key)
+soundfile       # Leitura e escrita de arquivos de áudio (WAV, etc.)
